@@ -128,7 +128,7 @@ class DateTime extends \DateTime implements DateTimeInterface
      * This needs to be overriden so it returns an instance of this class instead of PHP's \DateTime.
      * See http://php.net/manual/en/datetime.createfromformat.php
      */
-    public static function createFromFormat(string $format, string $datetime, DateTimeZone|null $timezone = null): DateTime|false
+    public static function createFromFormat(string $format, string $datetime, ?DateTimeZone $timezone = null): DateTime|false
     {
         $phpDate = $timezone ? parent::createFromFormat($format, $datetime, $timezone) : parent::createFromFormat($format, $datetime);
         if (!$phpDate) {
@@ -200,6 +200,7 @@ class DateTime extends \DateTime implements DateTimeInterface
         return parent::setTimezone($timezone);
     }
 
+    #[\ReturnTypeWillChange]
     public function modify(string $modify = ''): DateTime|false
     {
         $this->flag_dirty();

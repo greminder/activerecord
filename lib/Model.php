@@ -1395,7 +1395,7 @@ class Model
      * @param Model $model
      * @param $name of relationship for this table
      */
-    public function set_relationship_from_eager_load(Model $model=null, $name)
+    public function set_relationship_from_eager_load(?Model $model = null, $name = '')
     {
         $table = static::table();
 
